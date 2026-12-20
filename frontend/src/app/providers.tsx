@@ -8,7 +8,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { initializeAuth } from '@/store/slices/authSlice';
 import { Navbar } from '@/features/layout/Navbar';
 
-const GOOGLE_CLIENT_ID = '875530021884-oc2d8qpuptrijer2k9r0jengq0q4co8f.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
 function AuthInitializer({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();

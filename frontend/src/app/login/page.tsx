@@ -28,9 +28,15 @@ export default function LoginPage() {
       dispatch(setUser(response.user));
       toast.success('Login successful!');
       router.push('/');
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Login error:', error);
-      toast.error('Unable to connect to server. Make sure the backend is running.');
+      const err = error as { response?: { data?: { detail?: string } } };
+      const detail = err.response?.data?.detail;
+      if (detail) {
+        toast.error(`Login failed: ${detail}`);
+      } else {
+        toast.error('Unable to connect to server. Make sure the backend is running.');
+      }
     } finally {
       setIsLoading(false);
     }

@@ -18,7 +18,7 @@ class Config:
     
     # LLM
     GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
-    LLM_MODEL_NAME = "gemini-2.5-flash"
+    LLM_MODEL_NAME = "gemini-3.5-flash-lite"
     
     # MongoDB Config
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")

@@ -18,7 +18,7 @@ class DataLoader:
             
         print("Loading data from MongoDB...")
         # Fetch all recipes
-        cursor = collection.find({}, {'_id': 1, 'Title': 1, 'Cleaned_Ingredients': 1, 'Instructions': 1, 'Image_Name': 1})
+        cursor = collection.find({}, {'_id': 1, 'Title': 1, 'Cleaned_Ingredients': 1, 'Instructions': 1, 'Image_Name': 1}).sort('_id', 1)
         
         # Convert to list then DataFrame
         recipes = list(cursor)
